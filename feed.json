@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T04:39:07.824Z",
+  "generatedAt": "2026-12-24T04:47:20.184Z",
   "name": "Slopapp",
   "feedUrl": "https://hunterunger.github.io/slopapp/feed.json",
   "apps": [
@@ -153,16 +153,16 @@
       "icon": "audio-lines",
       "menuBarOnly": true,
       "status": "stable",
-      "version": "1.0.1",
-      "build": 3,
+      "version": "1.0.2",
+      "build": 4,
       "minimumMacOS": "26.4",
       "bundleId": "app.slopapp.dictate",
-      "downloadUrl": "https://github.com/hunterunger/slopapp/releases/download/dictate-v1.0.1/Dictate.zip",
-      "iconUrl": "https://github.com/hunterunger/slopapp/releases/download/dictate-v1.0.1/Dictate-icon.png",
-      "sha256": "d61af8fe51bd07960285afd613f73b1cf8775fbf6b198bbcab2764fc160f30d3",
-      "size": 12206508,
-      "installedSize": 35570728,
-      "releaseNotes": ""
+      "downloadUrl": "https://github.com/hunterunger/slopapp/releases/download/dictate-v1.0.2/Dictate.zip",
+      "iconUrl": "https://github.com/hunterunger/slopapp/releases/download/dictate-v1.0.2/Dictate-icon.png",
+      "sha256": "b4be57f7f5b6f1e9245866f29fc86ff671b1dcc014267a7c1f264c93402724fa",
+      "size": 16064108,
+      "installedSize": 39440038,
+      "releaseNotes": "Dictate has a new app icon with light, dark, clear and tinted appearances."
     },
     {
       "slug": "squish",
@@ -575,8 +575,17 @@
       ],
       "icon": "gauge",
       "menuBarOnly": true,
-      "status": "planned",
-      "bundleId": "app.slopapp.gauge"
+      "status": "alpha",
+      "version": "0.1.1",
+      "build": 2,
+      "minimumMacOS": "14.0",
+      "bundleId": "app.slopapp.gauge",
+      "downloadUrl": "https://github.com/hunterunger/slopapp/releases/download/gauge-v0.1.1/Gauge.zip",
+      "iconUrl": "https://github.com/hunterunger/slopapp/releases/download/gauge-v0.1.1/Gauge-icon.png",
+      "sha256": "7235a56f709aaa093daaaaa972c7448592ff3286351e62e6ae329c6b2025da05",
+      "size": 8397715,
+      "installedSize": 14002471,
+      "releaseNotes": "Gauge has a new app icon with light, dark, clear and tinted appearances."
     },
     {
       "slug": "triggers",
