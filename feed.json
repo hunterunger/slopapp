@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T04:00:50.191Z",
+  "generatedAt": "2026-12-24T04:25:50.938Z",
   "name": "Slopapp",
   "feedUrl": "https://hunterunger.github.io/slopapp/feed.json",
   "apps": [
@@ -23,7 +23,7 @@
       "sha256": "1b645ab9290d8e19daeeffb1faf422683bc9682a8683a3642cabdfb7c1e00f4c",
       "size": 9761733,
       "installedSize": 18957409,
-      "releaseNotes": "Slopapp has a new app icon with light, dark, clear and tinted appearances.",
+      "releaseNotes": "",
       "shots": [
         {
           "id": "hero",
@@ -81,7 +81,7 @@
       "sha256": "e84eaa983c75066fb74a981a900e86f0c0064b9fd6a7d591c1f03704f8080187",
       "size": 8983936,
       "installedSize": 18319235,
-      "releaseNotes": "Switchboard has a new app icon with light, dark, clear and tinted appearances.",
+      "releaseNotes": "",
       "shots": [
         {
           "id": "hero",
@@ -139,7 +139,7 @@
       "sha256": "68f3613401ef8e9d6bd09f2340de33dd001a9bec9a53371bd9b6723ee26b37eb",
       "size": 9800638,
       "installedSize": 18847491,
-      "releaseNotes": "Clips has a new app icon with light, dark, clear and tinted appearances."
+      "releaseNotes": ""
     },
     {
       "slug": "dictate",
@@ -185,7 +185,7 @@
       "sha256": "2d05fcc685e32334dd9cb02c117506134d1bc104dbea534aa62383f120191ca6",
       "size": 8218879,
       "installedSize": 14493118,
-      "releaseNotes": "Squish has a new app icon with light, dark, clear and tinted appearances."
+      "releaseNotes": ""
     },
     {
       "slug": "snapper",
@@ -207,7 +207,7 @@
       "sha256": "5235792101b5a751b55e4aa13f3752711b824681f2376631edc280a1b8bb5772",
       "size": 10285536,
       "installedSize": 21217494,
-      "releaseNotes": "Snapper has a new app icon with light, dark, clear and tinted appearances. Capture Text also warms up recognition in the background and shows progress on slower captures.",
+      "releaseNotes": "",
       "shots": [
         {
           "id": "hero",
@@ -280,15 +280,15 @@
       "icon": "brush-cleaning",
       "menuBarOnly": false,
       "status": "beta",
-      "version": "0.3.0",
-      "build": 2,
+      "version": "0.3.1",
+      "build": 3,
       "minimumMacOS": "14.0",
       "bundleId": "app.slopapp.tidy",
-      "downloadUrl": "https://github.com/hunterunger/slopapp/releases/download/tidy-v0.3.0/Tidy.zip",
-      "iconUrl": "https://github.com/hunterunger/slopapp/releases/download/tidy-v0.3.0/Tidy-icon.png",
-      "sha256": "16cf920c3b620e06f71531a2518d7af8e29f2a22c77f61245896a838f860df75",
-      "size": 7283193,
-      "installedSize": 18926790,
+      "downloadUrl": "https://github.com/hunterunger/slopapp/releases/download/tidy-v0.3.1/Tidy.zip",
+      "iconUrl": "https://github.com/hunterunger/slopapp/releases/download/tidy-v0.3.1/Tidy-icon.png",
+      "sha256": "aa684ac16817688ca0f2ff782946d244e066df16baef2018ef12418c332beade",
+      "size": 10084095,
+      "installedSize": 21742797,
       "releaseNotes": ""
     },
     {
@@ -311,7 +311,7 @@
       "sha256": "b1489bce2bb88f3cc7ea96139e3a20dc3f8c645996d57aa5cae1b10cac193aa1",
       "size": 8975768,
       "installedSize": 18037440,
-      "releaseNotes": "Dropper has a new app icon with light, dark, clear and tinted appearances."
+      "releaseNotes": ""
     },
     {
       "slug": "ruler",
@@ -336,8 +336,17 @@
       ],
       "icon": "shapes",
       "menuBarOnly": false,
-      "status": "planned",
-      "bundleId": "app.slopapp.iconsmith"
+      "status": "alpha",
+      "version": "0.1.1",
+      "build": 2,
+      "minimumMacOS": "14.0",
+      "bundleId": "app.slopapp.iconsmith",
+      "downloadUrl": "https://github.com/hunterunger/slopapp/releases/download/iconsmith-v0.1.1/Iconsmith.zip",
+      "iconUrl": "https://github.com/hunterunger/slopapp/releases/download/iconsmith-v0.1.1/Iconsmith-icon.png",
+      "sha256": "395af0c5ca6c48072a2662177c8e3148222fa9355797e3a36b3a963cbe55d97d",
+      "size": 8587113,
+      "installedSize": 15908381,
+      "releaseNotes": ""
     },
     {
       "slug": "specimen",
@@ -372,7 +381,7 @@
       "sha256": "9d1999933c83e7738b04140a5465c2ff32aaad3ff5793e5b6c47b43fca3c7134",
       "size": 10686739,
       "installedSize": 18284623,
-      "releaseNotes": "Zones has a new app icon with light, dark, clear and tinted appearances."
+      "releaseNotes": ""
     },
     {
       "slug": "crate",
@@ -394,7 +403,7 @@
       "sha256": "be1519df62fb50fa7f5a715a730dc6fe39c9fd6960b6fca1b2f4ca479fbd36db",
       "size": 8318099,
       "installedSize": 16392484,
-      "releaseNotes": "Crate has a new app icon with light, dark, clear and tinted appearances."
+      "releaseNotes": ""
     },
     {
       "slug": "paper",
@@ -430,7 +439,7 @@
       "sha256": "08f01a2221ea0a974678879a4e69b5625813a59ada17639cd4f2ee3efcecb28c",
       "size": 8082179,
       "installedSize": 12856768,
-      "releaseNotes": "Awake has a new app icon with light, dark, clear and tinted appearances."
+      "releaseNotes": ""
     },
     {
       "slug": "focus",
@@ -452,7 +461,7 @@
       "sha256": "363efca0b0634ca778b18558b760f9909049e407799dba60cc7a158b6d07dc45",
       "size": 9179035,
       "installedSize": 17526443,
-      "releaseNotes": "Focus has a new app icon with light, dark, clear and tinted appearances."
+      "releaseNotes": ""
     },
     {
       "slug": "tally",
@@ -487,7 +496,7 @@
       "sha256": "77dcfbe8dd12ccacd787019c0ca308d66a6818f58c96b814be7f842881128ba9",
       "size": 10241503,
       "installedSize": 21912584,
-      "releaseNotes": "Devkit has a new app icon with light, dark, clear and tinted appearances."
+      "releaseNotes": ""
     },
     {
       "slug": "commit",
@@ -499,8 +508,17 @@
       ],
       "icon": "git-branch",
       "menuBarOnly": false,
-      "status": "planned",
-      "bundleId": "app.slopapp.commit"
+      "status": "alpha",
+      "version": "0.1.1",
+      "build": 2,
+      "minimumMacOS": "14.0",
+      "bundleId": "app.slopapp.commit",
+      "downloadUrl": "https://github.com/hunterunger/slopapp/releases/download/commit-v0.1.1/Commit.zip",
+      "iconUrl": "https://github.com/hunterunger/slopapp/releases/download/commit-v0.1.1/Commit-icon.png",
+      "sha256": "14ee31ff2aec06ceeba1f618abdaabfc28b5ad7e758672df27bb8ae25eeeaa08",
+      "size": 10948794,
+      "installedSize": 23479727,
+      "releaseNotes": ""
     },
     {
       "slug": "gauge",
@@ -525,8 +543,17 @@
       ],
       "icon": "pointer",
       "menuBarOnly": true,
-      "status": "planned",
-      "bundleId": "app.slopapp.triggers"
+      "status": "alpha",
+      "version": "0.1.1",
+      "build": 2,
+      "minimumMacOS": "14.0",
+      "bundleId": "app.slopapp.triggers",
+      "downloadUrl": "https://github.com/hunterunger/slopapp/releases/download/triggers-v0.1.1/Triggers.zip",
+      "iconUrl": "https://github.com/hunterunger/slopapp/releases/download/triggers-v0.1.1/Triggers-icon.png",
+      "sha256": "3ccf3a25384f295cf8bc29fa67ee38f324131e87196ee0d64ea78dae32495b42",
+      "size": 8816908,
+      "installedSize": 18090344,
+      "releaseNotes": ""
     },
     {
       "slug": "shorthand",
@@ -549,7 +576,7 @@
       "sha256": "14bec0f3808f30014813b937055827d3af99fe957494a13c43d88282db935378",
       "size": 8079027,
       "installedSize": 16449629,
-      "releaseNotes": "Shorthand has a new app icon with light, dark, clear and tinted appearances."
+      "releaseNotes": ""
     }
   ]
 }
