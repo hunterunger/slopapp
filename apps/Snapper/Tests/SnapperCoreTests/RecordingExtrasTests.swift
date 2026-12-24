@@ -308,7 +308,8 @@ enum TestMedia {
         writer.add(video)
         let audio = tones.map { _ in AVAssetWriterInput(mediaType: .audio, outputSettings: AudioFormat.aac(channels: 1)) }
         audio.forEach { writer.add($0) }
-        #expect(writer.startWriting())
+        try #require(writer.startWriting())
+        defer { if writer.status == .writing { writer.cancelWriting() } }
         writer.startSession(atSourceTime: .zero)
         var generators = tones.map { ToneGenerator(frequency: $0) }
         let block = 4800 // 0.1 s
@@ -316,26 +317,35 @@ enum TestMedia {
         let blocks = Int(seconds * 48_000) / block
         var frame = 0
         var written = [Int](repeating: 0, count: audio.count)
+        var lastProgress = ContinuousClock.now
         while frame < frames || written.contains(where: { $0 < blocks }) {
-            // Feed every input the writer is ready for, each on its own (it interleaves
-            // non-real-time inputs, so waiting for several of them at once can deadlock).
+            // Finish each input as soon as its last sample is queued. Otherwise the
+            // writer can wait for more audio forever while holding back the last frames.
             var progressed = false
             if frame < frames, video.isReadyForMoreMediaData {
                 let buffer = try #require(pixelBuffer(shade: UInt8(frame * 255 / max(1, frames)), pool: adaptor.pixelBufferPool))
-                #expect(adaptor.append(buffer, withPresentationTime: CMTime(value: CMTimeValue(frame), timescale: CMTimeScale(fps))))
+                try #require(adaptor.append(buffer, withPresentationTime: CMTime(value: CMTimeValue(frame), timescale: CMTimeScale(fps))))
                 frame += 1
+                if frame == frames { video.markAsFinished() }
                 progressed = true
             }
             for (index, input) in audio.enumerated() where written[index] < blocks && input.isReadyForMoreMediaData {
                 let time = CMTime(value: CMTimeValue(written[index] * block), timescale: 48_000)
-                #expect(input.append(try #require(AudioSamples.makeBuffer(generators[index].next(block), time: time))))
+                let buffer = try #require(AudioSamples.makeBuffer(generators[index].next(block), time: time))
+                try #require(input.append(buffer))
                 written[index] += 1
+                if written[index] == blocks { input.markAsFinished() }
                 progressed = true
             }
-            if !progressed { try await Task.sleep(for: .milliseconds(2)) }
+            if progressed {
+                lastProgress = .now
+            } else {
+                if let error = writer.error { throw error }
+                try #require(lastProgress.duration(to: .now) < .seconds(15),
+                             "Writer stalled at frame \(frame)/\(frames), audio blocks \(written)/\(blocks)")
+                try await Task.sleep(for: .milliseconds(2))
+            }
         }
-        video.markAsFinished()
-        audio.forEach { $0.markAsFinished() }
         writer.endSession(atSourceTime: CMTime(seconds: seconds, preferredTimescale: 600))
         await writer.finishWriting()
         #expect(writer.status == .completed)

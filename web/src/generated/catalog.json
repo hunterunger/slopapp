@@ -337,8 +337,8 @@
       "favourite": true,
       "priority": 1,
       "status": "stable",
-      "version": "1.0.2",
-      "build": 5,
+      "version": "1.0.3",
+      "build": 6,
       "releaseNotes": "Snapper has a new app icon with light, dark, clear and tinted appearances. Capture Text also warms up recognition in the background and shows progress on slower captures.",
       "minimumMacOS": "14.0",
       "bundleId": "app.slopapp.snapper",
@@ -412,7 +412,7 @@
         }
       ],
       "shotsVersion": "0.2.0-1",
-      "downloadUrl": "https://github.com/hunterunger/slopapp/releases/download/snapper-v1.0.2/Snapper.zip"
+      "downloadUrl": "https://github.com/hunterunger/slopapp/releases/download/snapper-v1.0.3/Snapper.zip"
     },
     {
       "slug": "convert",
