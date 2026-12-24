@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-14T00:56:05.992Z",
+  "generatedAt": "2026-12-24T03:17:05.112Z",
   "name": "Slopapp",
   "feedUrl": "https://hunterunger.github.io/slopapp/feed.json",
   "apps": [
@@ -293,15 +293,15 @@
       "icon": "pipette",
       "menuBarOnly": true,
       "status": "beta",
-      "version": "0.2.1",
-      "build": 3,
+      "version": "0.2.2",
+      "build": 4,
       "minimumMacOS": "14.0",
       "bundleId": "app.slopapp.dropper",
-      "downloadUrl": "https://github.com/hunterunger/slopapp/releases/download/dropper-v0.2.1/Dropper.zip",
-      "iconUrl": "https://github.com/hunterunger/slopapp/releases/download/dropper-v0.2.1/Dropper-icon.png",
-      "sha256": "f43878b8b768c46d558b262d099d2f8a1605ea4da8fb4a548d302459bfceeec0",
-      "size": 5752035,
-      "installedSize": 14808330,
+      "downloadUrl": "https://github.com/hunterunger/slopapp/releases/download/dropper-v0.2.2/Dropper.zip",
+      "iconUrl": "https://github.com/hunterunger/slopapp/releases/download/dropper-v0.2.2/Dropper-icon.png",
+      "sha256": "b1489bce2bb88f3cc7ea96139e3a20dc3f8c645996d57aa5cae1b10cac193aa1",
+      "size": 8975768,
+      "installedSize": 18037440,
       "releaseNotes": ""
     },
     {
@@ -411,8 +411,17 @@
       ],
       "icon": "coffee",
       "menuBarOnly": true,
-      "status": "planned",
-      "bundleId": "app.slopapp.awake"
+      "status": "alpha",
+      "version": "0.1.1",
+      "build": 2,
+      "minimumMacOS": "14.0",
+      "bundleId": "app.slopapp.awake",
+      "downloadUrl": "https://github.com/hunterunger/slopapp/releases/download/awake-v0.1.1/Awake.zip",
+      "iconUrl": "https://github.com/hunterunger/slopapp/releases/download/awake-v0.1.1/Awake-icon.png",
+      "sha256": "08f01a2221ea0a974678879a4e69b5625813a59ada17639cd4f2ee3efcecb28c",
+      "size": 8082179,
+      "installedSize": 12856768,
+      "releaseNotes": ""
     },
     {
       "slug": "focus",
@@ -503,8 +512,17 @@
       ],
       "icon": "text-cursor-input",
       "menuBarOnly": true,
-      "status": "planned",
-      "bundleId": "app.slopapp.shorthand"
+      "status": "alpha",
+      "version": "0.1.1",
+      "build": 2,
+      "minimumMacOS": "14.0",
+      "bundleId": "app.slopapp.shorthand",
+      "downloadUrl": "https://github.com/hunterunger/slopapp/releases/download/shorthand-v0.1.1/Shorthand.zip",
+      "iconUrl": "https://github.com/hunterunger/slopapp/releases/download/shorthand-v0.1.1/Shorthand-icon.png",
+      "sha256": "14bec0f3808f30014813b937055827d3af99fe957494a13c43d88282db935378",
+      "size": 8079027,
+      "installedSize": 16449629,
+      "releaseNotes": ""
     }
   ]
 }
