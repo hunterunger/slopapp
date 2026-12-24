@@ -9,9 +9,8 @@
     python3 scripts/icons/herbarium.py plates <word ...>              # search the Köhler plate index
     python3 scripts/icons/herbarium.py fetch  <App> "<Commons file>"  # download a plate, licence-checked
 
-Each app is one spec file, apps/<App>/Icon.py (drawing, colours, plate). Everything that makes the
-style (grid, weights, palette rules, materials, print, clear zones) lives here, so a new app can only
-differ in what the spec is allowed to say.
+Each apps/<App>/Icon.py specifies drawing, colours, plate and relief. The Blender authoring step
+in relief.py produces the two committed photographs. Ordinary builds just verify and package them.
 
 Plates live in brand/plates/: the processed one-colour prints (prints/<App>.png, committed), the
 Köhler index, sources.json and SOURCES.md. The raw downloads (raw/) are not committed; they're only
@@ -20,9 +19,10 @@ needed to re-crop a print (and that step needs ImageMagick). Building and checki
 import sys
 sys.dont_write_bytecode = True   # importing apps/<App>/Icon.py must not leave __pycache__ in the app
 
-import base64, colorsys, importlib.util, json, math, os, re, shutil, subprocess, time
+import base64, colorsys, hashlib, importlib.util, json, math, os, re, shutil, subprocess, time
 import urllib.error, urllib.parse, urllib.request
 from dataclasses import dataclass, field
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -240,6 +240,15 @@ class Print:
     plant: tuple = None                 # (botanical name, common name): credits and the website
 
 
+@dataclass(frozen=True)
+class Tool:
+    """Origin on the tile and clockwise angle from north for a full Blender model."""
+    model: str
+    x: int
+    y: int
+    angle: int
+
+
 @dataclass
 class Spec:
     name: str
@@ -253,6 +262,8 @@ class Spec:
     print: Print
     light: dict = field(default_factory=dict)   # per-role overrides
     dark: dict = field(default_factory=dict)
+    relief: dict = None  # part -> (material, height, bevel); {} for a bespoke model
+    tools: tuple = ()
 
 
 def spec_path(app):
@@ -300,7 +311,7 @@ def print_state(spec):
     downloaded, so it can be re-processed), or a reason the print can't be made."""
     out = os.path.join(PRINTS, f"{spec.name}.png")
     stamp = out + ".key"
-    if os.path.exists(out) and os.path.exists(stamp) and open(stamp).read() == print_key(spec):
+    if os.path.exists(out) and os.path.exists(stamp) and Path(stamp).read_text() == print_key(spec):
         return "current"
     if os.path.exists(os.path.join(PLATES, spec.print.plate)):
         return "stale"
@@ -345,7 +356,7 @@ def print_png(spec):
     subprocess.run(cmd, check=True)
     subprocess.run(["magick", "-size", "1024x1024", "xc:white", alpha, "-alpha", "off", "-compose",
                     "CopyOpacity", "-composite", "-define", "png:color-type=4", out], check=True)
-    open(stamp, "w").write(key)
+    Path(stamp).write_text(key)
     return out
 
 
@@ -403,11 +414,51 @@ def assemble(spec):
     return doc, assets
 
 
-def icon_files(spec):
-    """{relative path: text} of the .icon document."""
-    doc, assets = assemble(spec)
-    files = {os.path.join("Assets", f"{name}.svg"): svg for name, svg in assets.items()}
-    files["icon.json"] = json.dumps(doc, indent=2)
+def relief_key(spec):
+    """Bind photographs to the artwork and print without requiring Blender in CI."""
+    inputs = [spec.name, colours(spec), [vars(p) for p in spec.parts()], spec.relief, vars(spec.print)]
+    if spec.tools:
+        inputs.append([vars(tool) for tool in spec.tools])
+    digest = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode())
+    if print_state(spec) != "current":
+        raise ValueError(f"{spec.name}: stale print. Run scripts/icons/relief.py {spec.name}")
+    with open(os.path.join(PRINTS, f"{spec.name}.png"), "rb") as plate:
+        digest.update(plate.read())
+    return digest.hexdigest()
+
+
+def relief_doc(spec):
+    # The overhead light, bevels and contact shadows are already in the photograph.
+    layer = {"name": "Relief", "glass": False, "image-name-specializations": [
+        {"value": "Day.png"}, {"appearance": "dark", "value": "Dark.png"}]}
+    group = {"layers": [layer], "specular": False, "shadow": {"kind": "none", "opacity": 0},
+             "translucency": {"enabled": False, "value": 0.5}}
+    return {"fill": {"solid": srgb(spec.tile)}, "groups": [group], "supported-platforms": {"squares": "shared"}}
+
+
+def icon_files(spec, photos=None):
+    """{relative path: bytes} of the .icon document. Only relief.py supplies new photos."""
+    if spec.relief is None:
+        doc, assets = assemble(spec)
+        files = {f"Assets/{name}.svg": svg.encode() for name, svg in assets.items()}
+    else:
+        doc, files = relief_doc(spec), {}
+        key = relief_key(spec)
+        for name in ("Day.png", "Dark.png"):
+            rel = f"Assets/{name}"
+            if photos is None:
+                path = Path(icon_doc(spec.name)) / rel
+                data = path.read_bytes() if path.is_file() else b""
+            else:
+                data = photos[name]
+            # PNG header, 1024-square IHDR and the tEXt chunk written before the pixels.
+            marker = f"tEXtSlopapp\0{key}/{name}".encode()
+            size = (1024).to_bytes(4, "big")
+            if (not data.startswith(b"\x89PNG\r\n\x1a\n") or data[12:24] != b"IHDR" + size * 2
+                    or marker not in data[:1024] or data[-8:-4] != b"IEND"):
+                raise ValueError(f"{spec.name}: missing or stale {name}. Run scripts/icons/relief.py {spec.name}")
+            files[rel] = data
+    files["icon.json"] = json.dumps(doc, indent=2).encode()
     return files
 
 
@@ -418,25 +469,23 @@ def read_tree(path):
             if n == ".DS_Store":
                 continue
             f = os.path.join(d, n)
-            try:
-                files[os.path.relpath(f, path)] = open(f, encoding="utf-8").read()
-            except UnicodeDecodeError:
-                files[os.path.relpath(f, path)] = None
+            with open(f, "rb") as asset:
+                files[os.path.relpath(f, path)] = asset.read()
     return files
 
 
-def write_icon(spec, path):
+def write_icon(spec, path, photos=None):
     """Writes the .icon document; returns False (and touches nothing) when it's already up to date."""
-    files = icon_files(spec)
+    files = icon_files(spec, photos)
     if os.path.isdir(path) and read_tree(path) == files:
         return False
     tmp = path.rstrip("/") + ".tmp"
     if os.path.exists(tmp):
         shutil.rmtree(tmp)
     os.makedirs(os.path.join(tmp, "Assets"))
-    for rel, text in files.items():
-        with open(os.path.join(tmp, rel), "w", encoding="utf-8") as f:
-            f.write(text)
+    for rel, data in files.items():
+        with open(os.path.join(tmp, rel), "wb") as f:
+            f.write(data)
     if os.path.exists(path):
         shutil.rmtree(path)
     os.rename(tmp, path)
@@ -455,6 +504,8 @@ def check(spec, others=()):
     names = [p.name for p in parts]
     if len(set(names)) != len(names):
         errs.append("part names must be unique")
+    if spec.relief and set(spec.relief) != set(names):
+        errs.append("relief materials must match the drawing's part names")
     for p in parts:
         if p.role not in ROLES:
             errs.append(f"{p.name}: unknown role {p.role!r}")
@@ -463,7 +514,17 @@ def check(spec, others=()):
         for w in re.findall(r'stroke-width="([\d.]+)"', p.svg):  # includes rpoly corners (2r)
             if float(w) not in (W1, W2, H):
                 errs.append(f"{p.name}: stroke width {w} is not {W1}/{W2}/{H}")
-    if not any(p.role == "accent" for p in parts):
+    if spec.tools:
+        from instruments import MODELS
+        if spec.relief is None:
+            errs.append("3D tools require a relief recipe")
+        for tool in spec.tools:
+            if tool.model not in MODELS:
+                errs.append(f"unknown tool model {tool.model!r}")
+            if not all(isinstance(v, (float, int)) and math.isfinite(v)
+                       for v in (tool.x, tool.y, tool.angle)):
+                errs.append(f"{tool.model}: expected finite coordinates and angle")
+    if not spec.tools and not any(p.role == "accent" for p in parts):
         warn.append("no part uses the accent; make sure one part clearly 'acts'")
     if spec.tile.upper() not in (v.upper() for v in TILES.values()):
         errs.append(f"tile {spec.tile} is not in the TILES palette")
@@ -489,7 +550,7 @@ def check(spec, others=()):
     state = print_state(spec)
     if state not in ("current", "stale"):
         errs.append(state)
-    src = json.load(open(SOURCES)).get(spec.name) if os.path.exists(SOURCES) else None
+    src = json.loads(Path(SOURCES).read_text()).get(spec.name) if os.path.exists(SOURCES) else None
     if not src:
         errs.append("plate has no entry in brand/plates/sources.json")
     else:
@@ -545,6 +606,10 @@ def construction(spec, out):
     light, _ = colours(spec)
     body = "".join(f'<g opacity="0.92">{p.svg.replace("#FFF", light[p.role])}</g>'
                    for p in reversed(spec.parts()))
+    if spec.tools:
+        # Include the actual silhouettes when the foreground is made of separate meshes.
+        photo = base64.b64encode(icon_files(spec)["Assets/Day.png"]).decode()
+        body = f'<image href="data:image/png;base64,{photo}" width="1024" height="1024"/>'
     grid = "".join(f'<line x1="{v}" y1="0" x2="{v}" y2="1024"/><line x1="0" y1="{v}" x2="1024" y2="{v}"/>'
                    for v in range(64, 1024, 64))
     keys = ('<rect x="128" y="128" width="768" height="768" rx="128"/>'
@@ -702,11 +767,14 @@ def main(argv):
                 bad += 1
                 continue
             errs, warn = check(specs[a], specs.values())
-            if not errs and print_state(specs[a]) == "current" \
-                    and read_tree(icon_doc(a, out)) != icon_files(specs[a]):
-                state = "is out of date" if os.path.isdir(icon_doc(a, out)) else "is missing"
-                warn.append(f"{os.path.relpath(icon_doc(a, out), ROOT)} {state} "
-                            f"(herbarium.py build {a}, or scripts/bundle.sh {a})")
+            if not errs and (specs[a].relief is not None or print_state(specs[a]) == "current"):
+                try:
+                    if read_tree(icon_doc(a, out)) != icon_files(specs[a]):
+                        state = "is out of date" if os.path.isdir(icon_doc(a, out)) else "is missing"
+                        warn.append(f"{os.path.relpath(icon_doc(a, out), ROOT)} {state} "
+                                    f"(herbarium.py build {a}, or scripts/bundle.sh {a})")
+                except ValueError as e:
+                    errs.append(str(e))
             print(f"{a}: {'ok' if not errs else 'FAIL'}")
             for e in errs:
                 print(f"  - {e}")
@@ -723,7 +791,10 @@ def main(argv):
         errs, _ = check(specs[a], specs.values())
         if errs:
             sys.exit(f"{a} fails the style check:\n  - " + "\n  - ".join(errs))
-        written += write_icon(specs[a], icon_doc(a, out))
+        try:
+            written += write_icon(specs[a], icon_doc(a, out))
+        except ValueError as e:
+            sys.exit(str(e))
     where = out or "apps/<App>/AppIcon.icon"
     print(f"{len(apps)} icon(s), {written} rewritten, {len(apps) - written} up to date ({where})")
     if cmd == "render":

@@ -19,6 +19,11 @@ SPEC = Spec(
     accent=ACCENTS["lingonberry"],  # pick one that contrasts with the tile
     muted=mix(TILE, BIRCH, 0.7),  # a quiet tint for secondary parts
     parts=parts,
+    # Each tuple gives the material, top height and shoulder width in design units.
+    relief={
+        "thing": ("paper", 17, 7),
+        "actor": ("lacquer", 37, 14),
+    },
     # herbarium.py plates <word>, then herbarium.py fetch <App> "<Commons file>"
     print=Print(plate="<App>.jpg", crop=(0, 0, 1000), on="ground", plant=("<Botanical name>", "<common name>")),
 )

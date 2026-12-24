@@ -33,7 +33,7 @@ Never "SlopApp" or "Slop App".
 | File | Use |
 |---|---|
 | [`apps/Slopapp/AppIcon.icon`](../apps/Slopapp/AppIcon.icon) | The source: the launcher's Icon Composer document. Built from `apps/Slopapp/Icon.py` in the herbarium finish ([`ICONS.md`](ICONS.md)): the owner's two stacked rounded diamonds (the collection), a birch sheet over an ochre one, on a moss tile with a linden print. Render sizes and the Dark/Clear/Tinted looks with `ictool`. |
-| [`logo.svg`](logo.svg) | Full-color tile: the launcher icon drawn flat, without its print: a birch sheet over an ochre one on a moss tile (copied to `web/public/logo.svg`). The site's favicon is a separate file, `web/src/app/icon.svg`. |
+| [`logo.svg`](logo.svg) | Flat logo for use without the linden print. The website uses the rendered launcher icon for the download card and the browser icon (`web/src/app/icon.png`). |
 | [`mark-mono.svg`](mark-mono.svg) | One-color mark (`currentColor`): just the glyph, both layers. The website uses it in charcoal (birch in dark mode) as its logo. |
 
 Keep the glyph as drawn: two layers, no third, no outline, no tilt. On the tile, the glyph spans
@@ -62,12 +62,12 @@ website's subset under `nordic`.
 
 - **Prints only inside panels.** A print fills one shape (a panel, a circle) in a tone 30%
   darker than the panel; everything placed on a print gets a clear margin. No textures
-  elsewhere.
+  elsewhere in the interface. App icons use the material finishes in [ICONS.md](ICONS.md).
 - **Text:** charcoal on birch (12.1:1), white on pine (7.2:1). Muted text is `#6B655C` (5.1:1).
 - **Categories** each have a colour (`nordic.categories` in `brand.json`, mirrored by SlopKit's
   `Brand.Nordic.category(_:)`): Utilities fjord, Productivity ochre, Media clay, Design heather,
   Developer sage, Hub pine. Categories added later get a stable pick from the six panel colours.
-- **Dark mode is derived**, as in the icons: a tile or panel goes 66% toward night, its print
+- **Dark mode in the interface** is derived from the palette. A tile or panel goes 66% toward night, its print
   lifts 16% toward white; pine (too deep on night) becomes sage lifted 30% toward birch.
 
 #### In the launcher

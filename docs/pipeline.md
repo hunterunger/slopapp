@@ -28,7 +28,7 @@ apps/Awake/
   app.json            manifest: name, tagline, icon, version, bundle id... (source of truth)
                       ("icon" is a Lucide name: the website's placeholder for apps without art)
   Icon.py             the app icon spec (brand/ICONS.md)
-  AppIcon.icon        generated from Icon.py by bundle.sh; committed
+  AppIcon.icon        committed Icon Composer document with rendered artwork
   Package.swift       depends on ../SlopKit
   Sources/AwakeCore/  pure logic. No views. System calls behind protocols.
   Sources/Awake/      SwiftUI app: @main, MenuBarExtra or WindowGroup
@@ -271,13 +271,11 @@ See `apps/Slopapp/README.md` for the scenarios (`bump`, `bad-sha`, `bad-sig`, `c
 
 ### App icons
 
-Every app's icon is a Nordic herbarium spec, `apps/<Name>/Icon.py` (`brand/ICONS.md`).
-`bundle.sh` turns it into `apps/<Name>/AppIcon.icon` (an Icon Composer document: layered, with
-the Dark, Clear and Tinted looks on macOS 26+) with `herbarium.py build`, which only rewrites the
-file when the spec changed. The `.icon` is committed, so CI needs neither ImageMagick nor the raw
-plates. `actool` compiles it into `Assets.car` + a flat `AppIcon.icns` fallback for older systems,
-`bundle.sh` sets `CFBundleIconName`, and `ictool` writes the preview `build/<Name>-icon.png` that
-releases attach and the feed's `iconUrl` points at.
+Each app, including the launcher, defines its drawing and materials in `apps/<Name>/Icon.py`.
+Follow [the icon guide](../brand/ICONS.md) to render the artwork with Blender. Commit both
+photographs inside `AppIcon.icon`. The build and CI use the committed photographs.
 
-The launcher (`apps/Slopapp/AppIcon.icon`) has no `Icon.py`: its icon is the brand mark, edited
-by hand in Icon Composer.
+`bundle.sh` runs `herbarium.py build` to check the photograph fingerprints and assemble the
+Icon Composer document. `actool` compiles `Assets.car` and an `AppIcon.icns` fallback for older
+systems. The bundle uses `CFBundleIconName`. The release preview at `build/<Name>-icon.png` comes
+from `ictool` and supplies the feed's `iconUrl`.

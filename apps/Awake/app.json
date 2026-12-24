@@ -10,8 +10,9 @@
   "icon": "coffee",
   "menuBarOnly": true,
   "status": "alpha",
-  "version": "0.1.0",
-  "build": 1,
+  "version": "0.1.1",
+  "build": 2,
+  "releaseNotes": "Awake has a new app icon with light, dark, clear and tinted appearances.",
   "minimumMacOS": "14.0",
   "bundleId": "app.slopapp.awake",
   "infoPlist": {

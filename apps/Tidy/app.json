@@ -9,8 +9,9 @@
   "icon": "brush-cleaning",
   "menuBarOnly": false,
   "status": "beta",
-  "version": "0.3.0",
-  "build": 2,
+  "version": "0.3.1",
+  "build": 3,
+  "releaseNotes": "Tidy has a new app icon with light, dark, clear and tinted appearances.",
   "minimumMacOS": "14.0",
   "bundleId": "app.slopapp.tidy"
 }

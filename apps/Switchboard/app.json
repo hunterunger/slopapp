@@ -9,8 +9,9 @@
   "icon": "route",
   "menuBarOnly": true,
   "status": "stable",
-  "version": "1.0.0",
-  "build": 3,
+  "version": "1.0.1",
+  "build": 4,
+  "releaseNotes": "Switchboard has a new app icon with light, dark, clear and tinted appearances.",
   "minimumMacOS": "14.0",
   "bundleId": "app.slopapp.switchboard",
   "infoPlist": {

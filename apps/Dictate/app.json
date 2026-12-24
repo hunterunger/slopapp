@@ -10,8 +10,9 @@
   "icon": "audio-lines",
   "menuBarOnly": true,
   "status": "stable",
-  "version": "1.0.1",
-  "build": 3,
+  "version": "1.0.2",
+  "build": 4,
+  "releaseNotes": "Dictate has a new app icon with light, dark, clear and tinted appearances.",
   "minimumMacOS": "26.4",
   "bundleId": "app.slopapp.dictate",
   "infoPlist": {

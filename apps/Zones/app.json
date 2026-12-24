@@ -9,8 +9,9 @@
   "icon": "globe",
   "menuBarOnly": true,
   "status": "beta",
-  "version": "0.2.1",
-  "build": 3,
+  "version": "0.2.2",
+  "build": 4,
+  "releaseNotes": "Zones has a new app icon with light, dark, clear and tinted appearances.",
   "minimumMacOS": "14.0",
   "bundleId": "app.slopapp.zones"
 }

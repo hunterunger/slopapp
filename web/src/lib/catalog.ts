@@ -13,8 +13,9 @@ export type CatalogApp = {
   category: string;
   /** Lucide icon name (lucide.dev). */
   icon: string;
-  /** 1 = up first (the owner's favourites), 2 = next, 3 = later. */
-  priority: 1 | 2 | 3;
+  /** Roadmap order, with lower numbers first. */
+  priority: number;
+  hub?: boolean;
   /** One of the owner's favourite Setapp apps. */
   favourite?: boolean;
   size?: "S" | "M" | "L";
@@ -73,13 +74,8 @@ export const brand = catalog.brand;
 
 export const isBuilt = (app: CatalogApp) => app.status !== "planned" && Boolean(app.downloadUrl);
 
-/** By priority, built apps first within each priority, then roadmap (build) order. */
-export const apps = [...catalog.apps].sort(
-  (a, b) => a.priority - b.priority || Number(isBuilt(b)) - Number(isBuilt(a)),
-);
-
-export const priorityGroups = [
-  { priority: 1, title: "Up first", note: "The everyday essentials. Building these now." },
-  { priority: 2, title: "Next", note: "Smaller tools, coming right after." },
-  { priority: 3, title: "Later", note: "On the list. Bigger, or less urgent." },
-] as const;
+/** The launcher has its own download section above the collection. */
+export const launcher = catalog.apps.find((app) => app.hub);
+export const apps = catalog.apps
+  .filter((app) => !app.hub)
+  .sort((a, b) => Number(isBuilt(b)) - Number(isBuilt(a)) || a.priority - b.priority);

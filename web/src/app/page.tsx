@@ -4,14 +4,11 @@ import { AppIcon } from "@/components/AppIcon";
 import { GitHubMark } from "@/components/GitHubMark";
 import { Mark } from "@/components/Mark";
 import { PrintPanel } from "@/components/Print";
-import { apps, brand, catalog, isBuilt, priorityGroups } from "@/lib/catalog";
+import { apps, brand, isBuilt, launcher } from "@/lib/catalog";
 import { nordic, specimenFor } from "@/lib/herbarium";
 
-const groups = priorityGroups
-  .map((group) => ({ ...group, apps: apps.filter((app) => app.priority === group.priority) }))
-  .filter((group) => group.apps.length > 0);
 const builtCount = apps.filter(isBuilt).length;
-const launcher = catalog.apps.find((app) => (app as { hub?: boolean }).hub);
+const plannedCount = apps.length - builtCount;
 
 // The hero's herbarium drawer: six mounted specimens (apps that have a herbarium icon).
 const mounted = ["clips", "snapper", "switchboard", "paper", "awake", "tidy"]
@@ -153,9 +150,7 @@ export default function Home() {
           <section aria-labelledby="launcher-title" className={`${container} pb-20`}>
             <PrintPanel plate="clips" tile={nordic.ochre} className="rounded-[2rem] p-3 sm:p-4" position="30% 80%">
               <div className="grid gap-6 rounded-[1.5rem] bg-card p-6 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:p-8">
-                <span className="flex size-16 items-center justify-center rounded-[1.1rem] bg-heading text-paper" aria-hidden>
-                  <Mark className="size-10" />
-                </span>
+                <AppIcon slug={launcher.slug} name={launcher.icon} size={64} />
                 <div>
                   <p className="label text-muted">Start here</p>
                   <h2 id="launcher-title" className="mt-1 font-serif text-[1.75rem] font-medium leading-tight text-heading">
@@ -200,25 +195,15 @@ export default function Home() {
                 The collection
               </h2>
               <p className="text-sm text-muted">
-                {builtCount > 0
-                  ? `${builtCount} ready to download, ${apps.length - builtCount} on the way.`
-                  : `${apps.length} apps on the way.`}
+                {builtCount} ready to download{plannedCount > 0 && `, ${plannedCount} on the way`}.
               </p>
             </div>
 
-            {groups.map((group) => (
-              <div key={group.priority} className="mt-14">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3">
-                  <h3 className="label text-heading">{group.title}</h3>
-                  <p className="text-sm text-muted">{group.note}</p>
-                </div>
-                <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {group.apps.map((app) => (
-                    <AppCard key={app.slug} app={app} />
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {apps.map((app) => (
+                <AppCard key={app.slug} app={app} />
+              ))}
+            </ul>
           </div>
         </section>
 

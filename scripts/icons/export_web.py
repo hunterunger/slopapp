@@ -5,11 +5,12 @@
     python3 scripts/icons/export_web.py Clips Tidy # just these (herbarium.json still lists all)
 
 Renders each app's committed apps/<App>/AppIcon.icon with ictool (Default and Dark looks), so the
-website always shows the icon the app ships with. Run it after changing an Icon.py (and building,
-which regenerates the AppIcon.icon). Needs Xcode 26+ (ictool) and ImageMagick (WebP).
+website always shows the icon the app ships with. Run it after relief.py has generated the
+AppIcon.icon. Needs Xcode 26+ (ictool) and ImageMagick (WebP).
 
 Writes
   web/public/icons/<slug>.webp, <slug>-dark.webp   app icons, 256 px (Default / Dark renditions)
+  web/src/app/icon.png                             browser icon from the launcher, 128 px
   web/public/prints/<slug>.webp                    the app's plate as a white-on-transparent mask, 768 px
   web/src/generated/herbarium.json                 slug -> plant, plate number, tile colour, files
 """
@@ -43,6 +44,8 @@ def main(only):
                 continue
             slug = app.lower()
             if not only or app in only:
+                if slug == "slopapp":
+                    herbarium.ictool(doc, os.path.join(WEB, "src", "app", "icon.png"), "Default", 64, 2)
                 for rendition, name in (("Default", f"{slug}.webp"), ("Dark", f"{slug}-dark.webp")):
                     png = os.path.join(tmp, f"{app}-{rendition}.png")
                     herbarium.ictool(doc, png, rendition, 256, 2)
